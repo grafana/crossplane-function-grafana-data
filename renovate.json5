@@ -1,29 +1,23 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "crossplane": {
-    "managerFilePatterns": [
-      "/(^|/)example/.*\\.ya?ml$/"
-    ]
-  },
   major: { labels: ['update-major'] },
   minor: { labels: ['update-minor'] },
   patch: { labels: ['update-patch'] },
+  "crossplane": {
+    "managerFilePatterns": ["/(^|/)example/.*\\.ya?ml$/"]
+  },
   "packageRules": [
+    {
+      "matchManagers": ["crossplane"],
+      "matchFileNames": ["example/**"],
+      "groupName": "examples"
+    },
     {
       matchUpdateTypes: ['minor', 'patch'],
       automerge: true,
       automergeType: 'pr',
       automergeStrategy: 'squash',
-    },
-    {
-      "matchManagers": [
-        "crossplane"
-      ],
-      "matchFileNames": [
-        "example/**"
-      ],
-      "groupName": "examples"
     },
     {
       matchPackageNames: [
