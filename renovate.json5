@@ -8,7 +8,32 @@
       "/(^|/)example/.*\\.ya?ml$/"
     ]
   },
+  // Major update configuration
+  major: {
+    labels: [
+      'update-major',
+    ],
+  },
+  // Minor update configuration
+  minor: {
+    labels: [
+      'update-minor',
+    ],
+  },
+  // Patch update configuration
+  patch: {
+    labels: [
+      'update-patch',
+    ],
+  },
   "packageRules": [
+    {
+      // Auto-merge minor and patch updates with squash
+      matchUpdateTypes: ['minor', 'patch'],
+      automerge: true,
+      automergeType: 'pr',
+      automergeStrategy: 'squash',
+    },
     {
       "matchManagers": [
         "crossplane"
